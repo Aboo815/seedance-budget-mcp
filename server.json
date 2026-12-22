@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Aboo815/seedance-budget-mcp",
+  "title": "Seedance Budget",
+  "description": "Price, plan and generate Seedance AI videos with a spending limit. Estimates need no API key.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/Aboo815/seedance-budget-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Aboo815/seedance-budget-mcp/releases/download/v0.1.0/seedance-budget-mcp.mcpb",
+      "fileSha256": "bc4b0fa318b24b56afde3d6953ed9808f0c16684b0d616401389138f9e1fdfcb",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
