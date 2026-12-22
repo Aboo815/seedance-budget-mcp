@@ -1,5 +1,7 @@
 # Seedance Budget MCP
 
+[中文](README.zh-CN.md)
+
 Let Claude, Cursor or any MCP client price and generate Seedance videos without running past your budget.
 
 | Tool | What it does | Paid |
@@ -48,6 +50,6 @@ Leave the key out if you only want estimates.
 - Version 0.1.0 passes its tests against a mock API. It has not yet been checked with a paid generation.
 - This project is made by people who work with PxRouter.
 
-Prefer a skill? See [seedance-budget-skill](https://github.com/Aboo815/seedance-budget-skill). Want to see what retakes cost you? Print an [AI video receipt](https://aboo815.github.io/ai-video-receipt/).
+Prefer a skill? See [seedance-budget-skill](https://github.com/Aboo815/seedance-budget-skill). Want to see what retakes cost you? Print an [AI video receipt](https://pricing.pxrouter.com/tools/receipt/).
 
 MIT licensed.
