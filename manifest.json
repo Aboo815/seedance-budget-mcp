@@ -1,0 +1,42 @@
+{
+  "manifest_version": "0.3",
+  "name": "seedance-budget-mcp",
+  "display_name": "Seedance Budget",
+  "version": "0.1.0",
+  "description": "Price and generate Seedance videos with a spending limit.",
+  "long_description": "Estimate Seedance 2.0, 2.5 and 2.6 clips, plan drafts against finals, and generate within a budget through PxRouter, a third-party API channel. Estimates need no key. Generation is paid.",
+  "author": {"name": "Aboo815", "url": "https://github.com/Aboo815"},
+  "repository": {"type": "git", "url": "https://github.com/Aboo815/seedance-budget-mcp"},
+  "homepage": "https://github.com/Aboo815/seedance-budget-mcp",
+  "support": "https://github.com/Aboo815/seedance-budget-mcp/issues",
+  "server": {
+    "type": "python",
+    "entry_point": "server/main.py",
+    "mcp_config": {
+      "command": "python3",
+      "args": ["${__dirname}/server/main.py"],
+      "env": {
+        "PXROUTER_API_KEY": "${user_config.api_key}",
+        "SEEDANCE_BUDGET_USD": "${user_config.budget}",
+        "SEEDANCE_OUTPUT_DIR": "${user_config.output_dir}"
+      },
+      "platform_overrides": {"win32": {"command": "python"}}
+    }
+  },
+  "tools": [
+    {"name": "estimate_cost", "description": "Price Seedance clips"},
+    {"name": "plan_shots", "description": "Compare drafting low with finishing high"},
+    {"name": "start_video", "description": "Submit one paid clip after approval"},
+    {"name": "check_video", "description": "Get task status"},
+    {"name": "download_video", "description": "Save a finished video"},
+    {"name": "spending_report", "description": "Show spending and budget left"}
+  ],
+  "user_config": {
+    "api_key": {"type": "string", "title": "PxRouter API key", "description": "Only needed to generate. Create it in the Value line group.", "sensitive": true, "required": false},
+    "budget": {"type": "number", "title": "Total budget (USD)", "description": "Generation stops at this amount.", "default": 3, "min": 0, "required": false},
+    "output_dir": {"type": "directory", "title": "Output folder", "description": "Where videos and the spending record are saved.", "default": "${HOME}/seedance-videos", "required": false}
+  },
+  "compatibility": {"platforms": ["darwin", "win32", "linux"], "runtimes": {"python": ">=3.9"}},
+  "keywords": ["seedance", "video", "ai-video", "budget", "pxrouter"],
+  "license": "MIT"
+}
